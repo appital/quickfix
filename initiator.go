@@ -202,6 +202,8 @@ func (i *Initiator) handleConnection(session *session, tlsConfig *tls.Config, di
 				session.log.OnEventf("Failed handshake: %v", err)
 				goto reconnect
 			}
+			state := tlsConn.ConnectionState()
+			session.log.OnEventf("TLS handshake complete: version %v, key exchange %v", tls.VersionName(state.Version), state.CurveID)
 			netConn = tlsConn
 		}
 
