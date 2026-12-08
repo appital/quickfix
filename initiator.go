@@ -203,7 +203,11 @@ func (i *Initiator) handleConnection(session *session, tlsConfig *tls.Config, di
 				goto reconnect
 			}
 			state := tlsConn.ConnectionState()
-			session.log.OnEventf("TLS handshake complete: version %v, key exchange %v", tls.VersionName(state.Version), state.CurveID)
+			keyExchange := state.CurveID.String()
+			if state.CurveID == 0 {
+				keyExchange = "RSA"
+			}
+			session.log.OnEventf("TLS handshake complete: version %v, key exchange %v", tls.VersionName(state.Version), keyExchange)
 			netConn = tlsConn
 		}
 
